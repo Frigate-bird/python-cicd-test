@@ -1,0 +1,29 @@
+name: Python CI
+
+# Скрипт спрацює при кожному пуші в будь-яку гілку
+on: [push]
+
+jobs:
+  build:
+    # Запускаємо на свіжій версії Ubuntu
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Викачуємо код репозиторію на віртуальну машину GitHub
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # 2. Встановлюємо Python
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # 3. Встановлюємо залежності (pytest)
+      - name: Install dependencies
+        run: |
+          pip install pytest
+
+      # 4. Запускаємо тести
+      - name: Run tests
+        run: pytest
