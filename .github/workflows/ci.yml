@@ -1,29 +1,34 @@
-name: Python CI
+name: Python CI/CD
 
-# Скрипт спрацює при кожному пуші в будь-яку гілку
 on: [push]
 
-jobs:
-  build:
-    # Запускаємо на свіжій версії Ubuntu
-    runs-on: ubuntu-latest
+permissions: # Нужно для публикации на GitHub Pages
+  contents: write
 
+jobs:
+  build_and_deploy:
+    runs-on: ubuntu-latest
     steps:
-      # 1. Викачуємо код репозиторію на віртуальну машину GitHub
       - name: Checkout code
         uses: actions/checkout@v4
 
-      # 2. Встановлюємо Python
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      # 3. Встановлюємо залежності (pytest)
       - name: Install dependencies
         run: |
-          pip install pytest
+          pip install pytest pytest-cov
 
-      # 4. Запускаємо тести
-      - name: Run tests
-        run: pytest
+      - name: Run tests and generate HTML report
+        run: |
+          # Генерируем отчет в папку htmlcov
+          pytest --cov=logic --cov-report=html --cov-fail-under=100
+
+      - name: Deploy to GitHub Pages
+        if: success() # Публикуем, только если тесты прошли
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./htmlcov # Папка с HTML-отчетом
