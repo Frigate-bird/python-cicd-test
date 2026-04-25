@@ -3,7 +3,9 @@ name: Python CI/CD
 on: [push]
 
 permissions: # Нужно для публикации на GitHub Pages
-  contents: write
+  contents: write # Дозволяє створювати гілку gh-pages
+  pages: write # Дозволяє керувати налаштуваннями сторінок
+  id-token: write # Дозволяє безпечну автентифікацію
 
 jobs:
   build_and_deploy:
