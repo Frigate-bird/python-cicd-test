@@ -27,7 +27,7 @@ jobs:
       - name: Run tests and generate HTML report
         run: |
           # Запускаємо тести та створюємо HTML-звіт у папці htmlcov
-          pytest --cov=logic --cov-report=html --cov-fail-under=100
+          pytest --cov=. --cov-report=html --cov-fail-under=100
 
       - name: Upload artifact
         # Цей крок запаковує звіт для внутрішньої передачі в GitHub
